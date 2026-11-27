@@ -41,7 +41,17 @@ func main() {
 		}
 		for _, part := range parts {
 			fmt.Printf("\tpart: %s (%s)\n", part.Name, part.ID)
+			
+			limit := 5
+			partLogs, _, err := appClient.GetRobotPartLogs(ctx, part.ID, &app.GetRobotPartLogsOptions{
+				Limit: &limit,
+			},)
+			if err != nil {
+				logger.Warnf("Could not get logs for %s: %v", part.Name, (err))
+			}
+			for _, partLog := range partLogs {
+				fmt.Printf("\t\tlog: %s (%s)\n", partLog.Message)
+			}
 		}
-
 	}
 }
