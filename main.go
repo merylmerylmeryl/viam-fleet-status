@@ -27,15 +27,15 @@ func main() {
 
 	appClient := viamClient.AppClient()
 
-	robots, err := appClient.ListRobots(ctx, "up90e94r9k")
+	machines, err := appClient.ListRobots(ctx, "up90e94r9k")
 	if err != nil {
 		logger.Fatal(err)
 	}
-	for _, robots := range robots {
-		robotId := robots.ID
-		fmt.Printf("robots: %s (%s)\n", robots.Name, robotId)
+	for _, machine := range machines {
+		machineId := machine.ID
+		fmt.Printf("robots: %s (%s)\n", machine.Name, machineId)
 
-		parts, err := appClient.GetRobotParts(ctx, robotId)
+		parts, err := appClient.GetRobotParts(ctx, machineId)
 			if err != nil {
 			logger.Fatal(err)
 		}
