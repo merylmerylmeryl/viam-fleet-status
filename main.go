@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"text/tabwriter"
 
 	"go.viam.com/rdk/app"
 	"go.viam.com/rdk/logging"
@@ -12,6 +13,8 @@ import (
 func main() {
 	logger := logging.NewLogger("fleet-status")
 	ctx := context.Background()
+
+	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
 
 	apiKey := os.Getenv("VIAM_API_KEY")
 	apiKeyID := os.Getenv("VIAM_API_KEY_ID")
@@ -31,11 +34,16 @@ func main() {
 	if err != nil {
 		logger.Fatal(err)
 	}
-	for _, machine := range machines {
-		machineId := machine.ID
-		fmt.Printf("robots: %s (%s)\n", machine.Name, machineId)
 
-		parts, err := appClient.GetRobotParts(ctx, machineId)
+	fmt.Fprintln(w, "MACHINE\tPART\tSTATUS")
+
+	if len(machines) == 0 {
+		fmt.Fprintln(w, "0 machines found.")
+	}
+
+	for _, machine := range machines {
+
+		parts, err := appClient.GetRobotParts(ctx, machine.ID)
 			if err != nil {
 			logger.Fatal(err)
 		}
@@ -47,11 +55,13 @@ func main() {
 				Limit: &limit,
 			},)
 			if err != nil {
-				logger.Warnf("Could not get logs for %s: %v", part.Name, (err))
+				logger.Warnf("Could not get logs for %s: %v", part.Name, err)
 			}
+			
 			for _, partLog := range partLogs {
-				fmt.Printf("\t\tlog: %s (%s)\n", partLog.Message)
+			fmt.Fprintf(w, "%s\t%s\t%s\n", machine.Name, part.Name, partLog.Message)
 			}
 		}
 	}
+	w.Flush()
 }
