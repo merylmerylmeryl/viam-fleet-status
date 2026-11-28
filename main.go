@@ -45,7 +45,8 @@ func main() {
 
 		parts, err := appClient.GetRobotParts(ctx, machine.ID)
 			if err != nil {
-			logger.Fatal(err)
+			logger.Warnf("Could not get robot parts for %s: %v", machine.Name, err)
+			continue
 		}
 		for _, part := range parts {			
 			limit := 5
@@ -54,6 +55,7 @@ func main() {
 			},)
 			if err != nil {
 				logger.Warnf("Could not get logs for %s: %v", part.Name, err)
+				continue
 			}
 			
 			for _, partLog := range partLogs {
