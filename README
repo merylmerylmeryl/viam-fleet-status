@@ -5,8 +5,8 @@ A command-line tool that shows the status of machines in a Viam fleet: each mach
 ## Example output
 
 ```
-machine: meryls-first-machine
-  part: meryls-first-machine-main
+machine: rover-01
+  part: rover-01-main
     log: Regained connection to app (INFO)
     log: low free disk space (WARN)
 ```

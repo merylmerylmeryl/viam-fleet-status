@@ -46,22 +46,22 @@ func main() {
 	for _, machine := range machines {
 
 		parts, err := appClient.GetRobotParts(ctx, machine.ID)
-			if err != nil {
+		if err != nil {
 			logger.Warnf("Could not get robot parts for %s: %v", machine.Name, err)
 			continue
 		}
-		for _, part := range parts {			
+		for _, part := range parts {
 			limit := 5
 			partLogs, _, err := appClient.GetRobotPartLogs(ctx, part.ID, &app.GetRobotPartLogsOptions{
 				Limit: &limit,
-			},)
+			})
 			if err != nil {
 				logger.Warnf("Could not get logs for %s: %v", part.Name, err)
 				continue
 			}
-			
+
 			for _, partLog := range partLogs {
-			fmt.Fprintf(w, "%s\t%s\t%s\n", machine.Name, part.Name, partLog.Message)
+				fmt.Fprintf(w, "%s\t%s\t%s\n", machine.Name, part.Name, partLog.Message)
 			}
 		}
 	}
