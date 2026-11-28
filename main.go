@@ -28,7 +28,11 @@ func main() {
 	if err != nil {
 		logger.Fatal(err)
 	}
-	defer viamClient.Close()
+	defer func() {
+		if err := viamClient.Close(); err != nil {
+			logger.Warn(err)
+		}
+	}()
 
 	appClient := viamClient.AppClient()
 
@@ -37,10 +41,10 @@ func main() {
 		logger.Fatal(err)
 	}
 
-	fmt.Fprintln(w, "MACHINE\tPART\tSTATUS")
+	_, _ = fmt.Fprintln(w, "MACHINE\tPART\tSTATUS")
 
 	if len(machines) == 0 {
-		fmt.Fprintln(w, "0 machines found.")
+		_, _ = fmt.Fprintln(w, "0 machines found.")
 	}
 
 	for _, machine := range machines {
@@ -61,9 +65,11 @@ func main() {
 			}
 
 			for _, partLog := range partLogs {
-				fmt.Fprintf(w, "%s\t%s\t%s\n", machine.Name, part.Name, partLog.Message)
+				_, _ = fmt.Fprintf(w, "%s\t%s\t%s\n", machine.Name, part.Name, partLog.Message)
 			}
 		}
 	}
-	w.Flush()
+	if err := w.Flush(); err != nil {
+		logger.Fatal(err)
+	}
 }
