@@ -47,9 +47,7 @@ func main() {
 			if err != nil {
 			logger.Fatal(err)
 		}
-		for _, part := range parts {
-			fmt.Printf("\tpart: %s (%s)\n", part.Name, part.ID)
-			
+		for _, part := range parts {			
 			limit := 5
 			partLogs, _, err := appClient.GetRobotPartLogs(ctx, part.ID, &app.GetRobotPartLogsOptions{
 				Limit: &limit,
