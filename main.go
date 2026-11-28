@@ -41,7 +41,7 @@ func main() {
 		logger.Fatal(err)
 	}
 
-	_, _ = fmt.Fprintln(w, "MACHINE\tPART\tSTATUS")
+	_, _ = fmt.Fprintln(w, "MACHINE\tPART\tLAST LOG\t\tLAST LOG AT")
 
 	if len(machines) == 0 {
 		_, _ = fmt.Fprintln(w, "0 machines found.")
@@ -64,9 +64,17 @@ func main() {
 				continue
 			}
 
-			for _, partLog := range partLogs {
-				_, _ = fmt.Fprintf(w, "%s\t%s\t%s\n", machine.Name, part.Name, partLog.Message)
+			when := "-"
+			lastLogMessage := "(no logs)"
+			if len(partLogs) > 0 {
+				lastLog := partLogs[0]
+
+				if lastLog.Time != nil {
+					when = lastLog.Time.Local().Format("Jan 2 15:04:05")
+				}
+				lastLogMessage = lastLog.Message
 			}
+			fmt.Fprintf(w, "%s\t%s\t%s\t\t%s\n", machine.Name, part.Name, lastLogMessage, when)
 		}
 	}
 	if err := w.Flush(); err != nil {
