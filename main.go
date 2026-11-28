@@ -18,8 +18,10 @@ func main() {
 
 	apiKey := os.Getenv("VIAM_API_KEY")
 	apiKeyID := os.Getenv("VIAM_API_KEY_ID")
-	if apiKey == "" || apiKeyID == "" {
-		logger.Fatal("set VIAM_API_KEY and VIAM_API_KEY_ID")
+	viamLocationID := os.Getenv("VIAM_LOCATION_ID")
+
+	if apiKey == "" || apiKeyID == "" || viamLocationID == "" {
+		logger.Fatal("set VIAM_API_KEY and VIAM_API_KEY_ID and VIAM_LOCATION_ID")
 	}
 
 	viamClient, err := app.CreateViamClientWithAPIKey(ctx, app.Options{}, apiKey, apiKeyID, logger)
@@ -30,7 +32,7 @@ func main() {
 
 	appClient := viamClient.AppClient()
 
-	machines, err := appClient.ListRobots(ctx, "up90e94r9k")
+	machines, err := appClient.ListRobots(ctx, viamLocationID)
 	if err != nil {
 		logger.Fatal(err)
 	}
