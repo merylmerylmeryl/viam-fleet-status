@@ -1,3 +1,4 @@
+![CI](https://github.com/merylmerylmeryl/viam-fleet-status/actions/workflows/ci.yml/badge.svg)
 # viam-fleet-status
 
 A command-line tool that shows the status of machines in a Viam fleet: each machine, its parts, and their recent logs. Built on Viam's Fleet Management API in Go.
